@@ -1,0 +1,147 @@
+{
+  "wallet": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
+  "generated_at": "2026-12-11T05:31:16.881397+00:00",
+  "total_usd": 28805334.696145434,
+  "pnl_24h_usd": -1611538.0069158352,
+  "pnl_24h_pct": -5.298171257276044,
+  "shape": "CONCENTRATED",
+  "holdings": [
+    {
+      "symbol": "SOL",
+      "mint": "SOL (native)",
+      "balance": 1.001350482,
+      "value_usd": 57.77792281140001
+    },
+    {
+      "symbol": "COST",
+      "mint": "Av6qVigkb7USQyPXJkUvAEm4f599WTRvd75PUWBA9eNm",
+      "balance": 1.0,
+      "value_usd": 9.678e-05
+    },
+    {
+      "symbol": "BABA",
+      "mint": "6dEJEuFvaD8jMyotbvbMx7ixpP2frXnZCSgDexwqkE6B",
+      "balance": 10.0,
+      "value_usd": 0.0001381
+    },
+    {
+      "symbol": "SOLCEX",
+      "mint": "AMjzRn1TBQwQfNAjHFeBb7uGbbqbJB7FzXAnGgdFPk6K",
+      "balance": 16.6626,
+      "value_usd": 0.013634838954
+    },
+    {
+      "symbol": "STOP",
+      "mint": "W2bAuFf2Xeb7ZNpJTywFSaCs5jYkaLYtBMR53SzVXUo",
+      "balance": 10.0,
+      "value_usd": 0.0122887
+    },
+    {
+      "symbol": "CDB",
+      "mint": "9wpLm21ab8ZMVJWH3pHeqgqNJqWos73G8qDRfaEwtray",
+      "balance": 415.06797,
+      "value_usd": 0.0082100444466
+    },
+    {
+      "symbol": "JUPUSD",
+      "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+      "balance": 8115863.944299,
+      "value_usd": 8107537.06789215
+    },
+    {
+      "symbol": "PRIVACY",
+      "mint": "H5hygVvXiYxk2a3BVtjiqcDJK8TdHTB5u5U1fXEuBAGS",
+      "balance": 115.205,
+      "value_usd": 0.00050114175
+    },
+    {
+      "symbol": "JUPSOL",
+      "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+      "balance": 10287.196115183,
+      "value_usd": 726790.405537679
+    },
+    {
+      "symbol": "HUMA",
+      "mint": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
+      "balance": 33333333.0,
+      "value_usd": 167394.66499271998
+    },
+    {
+      "symbol": "RIN",
+      "mint": "E5ndSkaB17Dm7CsD22dvcjfrYSDLCxFcMd6z8ddCk5wp",
+      "balance": 11.0,
+      "value_usd": 0.01649791
+    },
+    {
+      "symbol": "$BTC25",
+      "mint": "6xbPNG5m1PPJh8ts9B9zxeqgjkjkgdbxxJp8gJqpsEFK",
+      "balance": 2000.0,
+      "value_usd": 0.02052
+    },
+    {
+      "symbol": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "balance": 103869516.852063,
+      "value_usd": 19803554.343980625
+    },
+    {
+      "symbol": "BOBUKI",
+      "mint": "2G4i17fv5oCYbPVeEccV4ZZuM1VeJaxoRjRdmF85Lcef",
+      "balance": 1000.0,
+      "value_usd": 0.03209
+    },
+    {
+      "symbol": "QC",
+      "mint": "4v7TVrzCQPp2nNHn9twrf3eyHQqcy7ieVSLY4xE2hqV",
+      "balance": 1.0,
+      "value_usd": 1.208e-05
+    },
+    {
+      "symbol": "CHEDDA",
+      "mint": "GLiB37nqnPDghvVHFS9CJ21c5BDUQxSJS3BXBWduVoPm",
+      "balance": 1.0,
+      "value_usd": 6.07e-06
+    },
+    {
+      "symbol": "FREE",
+      "mint": "FrEeWJreTHUyPgdJ3DWrdRg6X8qogF5zG5qdxMCgXtTy",
+      "balance": 1.0,
+      "value_usd": 1.2562e-08
+    },
+    {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "balance": 0.0002,
+      "value_usd": 0.00019994
+    },
+    {
+      "symbol": "MOCKJUP",
+      "mint": "JxxWsvm9jHt4ah7DT9NuLyVLYZcZLUdPD93PcPQ71Ka",
+      "balance": 1000.0,
+      "value_usd": 0.04233
+    },
+    {
+      "symbol": "LAYOFF",
+      "mint": "9voQQTTdfbqfXwc9rZAdJEeXXjUWjHnB4wkShMT8pump",
+      "balance": 800.0,
+      "value_usd": 0.03304
+    },
+    {
+      "symbol": "$CWIF",
+      "mint": "7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1",
+      "balance": 96000.0,
+      "value_usd": 0.001064832
+    },
+    {
+      "symbol": "PFIRE",
+      "mint": "PFireKhT5WG7axMSLBmMRpvYH7cgHx9CRWHU8F8HNbr",
+      "balance": 104500000.0,
+      "value_usd": 0.255189
+    }
+  ],
+  "unpriced_count": 80,
+  "alerts": [
+    "JUP is 69% of this wallet ($19,803,554 of $28,805,335). If JUP falls, almost the whole wallet falls with it.",
+    "80 token(s) in this wallet have no CoinGecko price, so they are not counted in the total. Most such tokens are airdrop spam \u2014 never interact with a token just because it appeared in your wallet."
+  ]
+}

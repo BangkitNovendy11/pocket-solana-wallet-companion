@@ -1,0 +1,24 @@
+{
+  "wallet": "6hWnsExD6hv5J2uRP92yu62m4K1pQonQo6eiHEgPRATz",
+  "generated_at": "2026-12-11T05:31:19.176093+00:00",
+  "total_usd": 41045.7754540629,
+  "pnl_24h_usd": -7.836316024307738,
+  "pnl_24h_pct": -0.019088006356647754,
+  "shape": "MOSTLY STABLE",
+  "holdings": [
+    {
+      "symbol": "SOL",
+      "mint": "SOL (native)",
+      "balance": 0.478068251,
+      "value_usd": 27.5845380827
+    },
+    {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "balance": 41030.500066,
+      "value_usd": 41018.1909159802
+    }
+  ],
+  "unpriced_count": 0,
+  "alerts": []
+}
