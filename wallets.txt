@@ -1,0 +1,7 @@
+# Example public wallets for POCKET (one address per line).
+# These are public treasuries / working-group wallets published by Jupiter DAO —
+# never use your own wallet address in a shared file.
+# Jupiter DAO Multisig vault (Solscan: Squad Vault "Jupiter DAO Multisig")
+CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK
+# Jupiter Catdet Working Group wallet (published in the DAO funding thread)
+6hWnsExD6hv5J2uRP92yu62m4K1pQonQo6eiHEgPRATz
