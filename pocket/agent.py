@@ -11,7 +11,12 @@ import re
 from datetime import datetime, timezone
 
 from .coingecko import CoinGeckoClient, CoinGeckoError
-from .portfolio import analyze, build_holdings, diff_against_previous
+from .portfolio import (
+    analyze,
+    build_holdings,
+    diff_against_previous,
+    passes_liquidity,
+)
 from .report import build_report, short_addr
 from .solana import SolanaClient, SolanaError
 
@@ -63,22 +68,80 @@ class PocketAgent:
         if not accounts and (sol_balance is None or sol_balance == 0):
             log("[execute] wallet looks empty on-chain; continuing with what we have")
 
-        log("[execute] pricing holdings live with the CoinGecko API ...")
+        log(f"[execute] pricing holdings live with the CoinGecko API "
+            f"({self.cg.plan} tier) ...")
         mints = [a["mint"] for a in accounts]
+        illiquid = []
         try:
             resolved = self.cg.resolve_mints(mints)
             ids = ["solana"] + [c["id"] for c in resolved.values()]
             prices = self.cg.simple_prices(ids)
+            # With a key, one extra batched /coins/markets call adds the
+            # context a wallet owner actually asks about: 7d/30d move,
+            # distance from the all-time high, market-cap rank.
+            market_ctx = {}
+            if self.cg.plan in ("pro", "demo"):
+                market_ctx = self.cg.markets(ids)
+            # A Pro/Analyst key also prices many contract addresses per
+            # call, so mints /coins/list does not know can be checked
+            # instead of written off. A liquidity guardrail keeps
+            # nominal spam prices out of the total (see portfolio.py).
+            if self.cg.plan == "pro":
+                unknown = [m for m in mints if m not in resolved]
+                if unknown:
+                    extra = self.cg.token_prices(unknown)
+                    balances = {a["mint"]: a["amount"] for a in accounts}
+                    for mint, quote in extra.items():
+                        if passes_liquidity(quote):
+                            coin = self.cg.coin_by_contract(mint) or {}
+                            quote = dict(quote)
+                            quote["name"] = coin.get("name") or "Unknown token"
+                            quote["symbol"] = (
+                                coin.get("symbol") or "???"
+                            ).upper()
+                            quote["source"] = "coingecko:simple/token_price"
+                            quotes_extra = quote
+                            resolved[mint] = {
+                                "id": coin.get("id"),
+                                "symbol": quote["symbol"],
+                                "name": quote["name"],
+                            }
+                            prices.setdefault(f"mint:{mint}", quotes_extra)
+                        else:
+                            illiquid.append(
+                                {
+                                    "mint": mint,
+                                    "balance": balances.get(mint, 0),
+                                    "price_usd": quote["price_usd"],
+                                    "volume_24h_usd": quote.get("volume_24h_usd"),
+                                    "market_cap_usd": quote.get("market_cap_usd"),
+                                    "nominal_value_usd": (
+                                        balances.get(mint, 0) * quote["price_usd"]
+                                    ),
+                                }
+                            )
+                    log(f"[execute] -> per-contract check priced "
+                        f"{len(extra) - len(illiquid)} more token(s); "
+                        f"{len(illiquid)} illiquid (kept out of the total)")
         except CoinGeckoError as exc:
             raise AgentError(f"CoinGecko lookup failed: {exc}")
-        sol_quote = prices.get("solana")
+        sol_quote = dict(prices.get("solana") or {})
+        sol_quote.update(market_ctx.get("solana") or {})
         quotes = {}
         for mint, coin in resolved.items():
+            extra_quote = prices.get(f"mint:{mint}")
+            if extra_quote:
+                quotes[mint] = extra_quote
+                continue
             quote = prices.get(coin["id"])
             if quote and quote.get("usd") is not None:
+                ctx = market_ctx.get(coin["id"]) or {}
                 quotes[mint] = {
                     "price_usd": quote["usd"],
                     "change_24h_pct": quote.get("usd_24h_change"),
+                    "change_7d_pct": ctx.get("change_7d_pct"),
+                    "ath_change_pct": ctx.get("ath_change_pct"),
+                    "market_cap_rank": ctx.get("market_cap_rank"),
                     "volume_24h_usd": quote.get("usd_24h_vol"),
                     "market_cap_usd": quote.get("usd_market_cap"),
                     "name": coin["name"],
@@ -91,7 +154,10 @@ class PocketAgent:
         holdings, unpriced = build_holdings(
             sol_balance, sol_quote, accounts, quotes
         )
-        analysis = analyze(holdings, unpriced)
+        illiquid_mints = {i["mint"] for i in illiquid}
+        unpriced = [u for u in unpriced if u["mint"] not in illiquid_mints]
+        analysis = analyze(holdings, unpriced, illiquid=illiquid)
+        analysis["data_plan"] = self.cg.plan
         changed = diff_against_previous(analysis, previous)
         log(f"[iterate] total ${analysis['total_usd']:,.2f} | "
             f"24h {analysis['pnl_24h_usd']:+,.2f} | shape {analysis['shape']} | "
@@ -108,6 +174,9 @@ class PocketAgent:
             "total_usd": analysis["total_usd"],
             "pnl_24h_usd": analysis["pnl_24h_usd"],
             "pnl_24h_pct": analysis["pnl_24h_pct"],
+            "pnl_7d_usd": analysis.get("pnl_7d_usd"),
+            "pnl_7d_pct": analysis.get("pnl_7d_pct"),
+            "data_plan": analysis.get("data_plan"),
             "shape": analysis["shape"],
             "holdings": [
                 {
@@ -119,6 +188,7 @@ class PocketAgent:
                 for h in holdings
             ],
             "unpriced_count": len(unpriced),
+            "illiquid_count": len(illiquid),
             "alerts": [a["text"] for a in analysis["alerts"]],
         }
         with open(self._snapshot_path(wallet), "w") as f:
