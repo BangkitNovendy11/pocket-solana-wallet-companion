@@ -1,24 +1,28 @@
 {
   "wallet": "6hWnsExD6hv5J2uRP92yu62m4K1pQonQo6eiHEgPRATz",
-  "generated_at": "2026-12-11T05:31:19.176093+00:00",
-  "total_usd": 41045.7754540629,
-  "pnl_24h_usd": -7.836316024307738,
-  "pnl_24h_pct": -0.019088006356647754,
+  "generated_at": "2026-12-12T05:44:19.602390+00:00",
+  "total_usd": 41051.47511913462,
+  "pnl_24h_usd": 5.468398534685729,
+  "pnl_24h_pct": 0.013322607901687256,
+  "pnl_7d_usd": 18.991812090460925,
+  "pnl_7d_pct": 0.046284822559595235,
+  "data_plan": "pro",
   "shape": "MOSTLY STABLE",
   "holdings": [
     {
       "symbol": "SOL",
       "mint": "SOL (native)",
       "balance": 0.478068251,
-      "value_usd": 27.5845380827
+      "value_usd": 27.704055145450003
     },
     {
       "symbol": "USDC",
       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "balance": 41030.500066,
-      "value_usd": 41018.1909159802
+      "value_usd": 41023.771063989174
     }
   ],
   "unpriced_count": 0,
+  "illiquid_count": 0,
   "alerts": []
 }

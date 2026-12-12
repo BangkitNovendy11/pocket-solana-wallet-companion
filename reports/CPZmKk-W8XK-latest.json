@@ -1,22 +1,25 @@
 {
   "wallet": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
-  "generated_at": "2026-12-11T05:31:16.881397+00:00",
-  "total_usd": 28805334.696145434,
-  "pnl_24h_usd": -1611538.0069158352,
-  "pnl_24h_pct": -5.298171257276044,
+  "generated_at": "2026-12-12T05:44:17.767971+00:00",
+  "total_usd": 29498094.94475742,
+  "pnl_24h_usd": 714999.8224117289,
+  "pnl_24h_pct": 2.4840963745300635,
+  "pnl_7d_usd": 911612.1213554166,
+  "pnl_7d_pct": 3.1889621643455053,
+  "data_plan": "pro",
   "shape": "CONCENTRATED",
   "holdings": [
     {
       "symbol": "SOL",
       "mint": "SOL (native)",
       "balance": 1.001350482,
-      "value_usd": 57.77792281140001
+      "value_usd": 58.03827393672
     },
     {
       "symbol": "COST",
       "mint": "Av6qVigkb7USQyPXJkUvAEm4f599WTRvd75PUWBA9eNm",
       "balance": 1.0,
-      "value_usd": 9.678e-05
+      "value_usd": 9.78e-05
     },
     {
       "symbol": "BABA",
@@ -28,7 +31,7 @@
       "symbol": "SOLCEX",
       "mint": "AMjzRn1TBQwQfNAjHFeBb7uGbbqbJB7FzXAnGgdFPk6K",
       "balance": 16.6626,
-      "value_usd": 0.013634838954
+      "value_usd": 0.014424146316000001
     },
     {
       "symbol": "STOP",
@@ -40,31 +43,31 @@
       "symbol": "CDB",
       "mint": "9wpLm21ab8ZMVJWH3pHeqgqNJqWos73G8qDRfaEwtray",
       "balance": 415.06797,
-      "value_usd": 0.0082100444466
+      "value_usd": 0.008031565219499999
     },
     {
       "symbol": "JUPUSD",
       "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
       "balance": 8115863.944299,
-      "value_usd": 8107537.06789215
+      "value_usd": 8108364.886014468
     },
     {
       "symbol": "PRIVACY",
       "mint": "H5hygVvXiYxk2a3BVtjiqcDJK8TdHTB5u5U1fXEuBAGS",
       "balance": 115.205,
-      "value_usd": 0.00050114175
+      "value_usd": 0.00050574995
     },
     {
       "symbol": "JUPSOL",
       "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
-      "balance": 10287.196115183,
-      "value_usd": 726790.405537679
+      "balance": 10302.901606157,
+      "value_usd": 730784.8109247161
     },
     {
       "symbol": "HUMA",
       "mint": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
       "balance": 33333333.0,
-      "value_usd": 167394.66499271998
+      "value_usd": 166573.66500093
     },
     {
       "symbol": "RIN",
@@ -82,7 +85,7 @@
       "symbol": "JUP",
       "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
       "balance": 103869516.852063,
-      "value_usd": 19803554.343980625
+      "value_usd": 20492313.110226657
     },
     {
       "symbol": "BOBUKI",
@@ -94,7 +97,7 @@
       "symbol": "QC",
       "mint": "4v7TVrzCQPp2nNHn9twrf3eyHQqcy7ieVSLY4xE2hqV",
       "balance": 1.0,
-      "value_usd": 1.208e-05
+      "value_usd": 1.214e-05
     },
     {
       "symbol": "CHEDDA",
@@ -106,31 +109,31 @@
       "symbol": "FREE",
       "mint": "FrEeWJreTHUyPgdJ3DWrdRg6X8qogF5zG5qdxMCgXtTy",
       "balance": 1.0,
-      "value_usd": 1.2562e-08
+      "value_usd": 1.351e-08
     },
     {
       "symbol": "USDC",
       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "balance": 0.0002,
-      "value_usd": 0.00019994
+      "value_usd": 0.0001999672
     },
     {
       "symbol": "MOCKJUP",
       "mint": "JxxWsvm9jHt4ah7DT9NuLyVLYZcZLUdPD93PcPQ71Ka",
       "balance": 1000.0,
-      "value_usd": 0.04233
+      "value_usd": 0.04244
     },
     {
       "symbol": "LAYOFF",
       "mint": "9voQQTTdfbqfXwc9rZAdJEeXXjUWjHnB4wkShMT8pump",
       "balance": 800.0,
-      "value_usd": 0.03304
+      "value_usd": 0.030864
     },
     {
       "symbol": "$CWIF",
       "mint": "7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1",
       "balance": 96000.0,
-      "value_usd": 0.001064832
+      "value_usd": 0.001011552
     },
     {
       "symbol": "PFIRE",
@@ -139,9 +142,11 @@
       "value_usd": 0.255189
     }
   ],
-  "unpriced_count": 80,
+  "unpriced_count": 74,
+  "illiquid_count": 6,
   "alerts": [
-    "JUP is 69% of this wallet ($19,803,554 of $28,805,335). If JUP falls, almost the whole wallet falls with it.",
-    "80 token(s) in this wallet have no CoinGecko price, so they are not counted in the total. Most such tokens are airdrop spam \u2014 never interact with a token just because it appeared in your wallet."
+    "JUP is 69% of this wallet ($20,492,313 of $29,498,095). If JUP falls, almost the whole wallet falls with it.",
+    "74 token(s) in this wallet have no CoinGecko price, so they are not counted in the total. Most such tokens are airdrop spam \u2014 never interact with a token just because it appeared in your wallet.",
+    "6 token(s) show a nominal price worth $470,829 on paper, but almost nobody trades them (under $1,000 of volume in 24h), so that money is not real and POCKET keeps it out of the total. Wallet apps that count it are flattering you."
   ]
 }
