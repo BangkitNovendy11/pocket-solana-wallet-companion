@@ -73,15 +73,32 @@ list of mint addresses with no dollar value:
 |---|---|
 | `GET /coins/list?include_platform=true` | Mapping every Solana mint in the wallet to its CoinGecko coin (id, symbol, name) — one call for 6,900+ Solana tokens |
 | `GET /simple/price?ids=…` | Live price, 24h change, 24h volume and market cap for every holding (plus SOL) in one batched call |
+| `GET /coins/markets?ids=…` *(with API key)* | 7-day move, distance from all-time high and market-cap rank per holding — the "is this token doing well?" context |
+| `GET /simple/token_price/solana?contract_addresses=…` *(Pro/Analyst key)* | Checking mints `/coins/list` does not know, 30 addresses per call, behind a liquidity guardrail (below) |
 
 Two free-tier facts shaped this design, and the README of the code says so
 too: the per-token endpoint (`/simple/token_price/solana`) allows only **one
 contract address per call** on the public tier, so pricing a 101-token
 wallet that way would take ~100 calls; and the onchain endpoints require an
 API key at all. The batched `/simple/price` route prices the whole wallet
-in 2 calls. Calls are spaced ≥2s apart with exponential backoff on HTTP 429.
-An optional `COINGECKO_API_KEY` (Demo or Pro key) raises the limits — see
-`.env.example`. **Never commit a real key.**
+in 2 calls. Calls are spaced with exponential backoff on HTTP 429 (≥2s on
+the public/demo tiers, 0.25s with a Pro key).
+
+An optional `COINGECKO_API_KEY` unlocks the richer report — see
+`.env.example`. Key routing is automatic: a Pro/Analyst key (`CG-…`, e.g.
+the complimentary hackathon Analyst key) is sent to
+`pro-api.coingecko.com` with the `x-cg-pro-api-key` header (the public
+host rejects Pro keys with error 10010); a Demo key uses the public host.
+**Never commit a real key.**
+
+**Liquidity guardrail.** With a Pro key, unknown mints get checked instead
+of written off — but a nominal price is not money. On the example DAO
+vault, 6 of the 80 unknown tokens have a per-contract price, including
+one "worth" ~$470,000 on paper with $0 market cap and $3.65 of trading
+in 24h. POCKET only counts a per-contract price toward the total when
+real trading backs it (≥$1,000 of 24h volume and ≥$10,000 market cap);
+the rest are listed as *priced on paper, not counted*, so the total is
+never flattered by spam.
 
 Data attribution: every figure in a report links to its source, per the
 [CoinGecko attribution guide](https://brand.coingecko.com), and each report
